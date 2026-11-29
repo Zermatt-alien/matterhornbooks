@@ -39,6 +39,11 @@
       d.questions = d.questions.filter(function (q) { return ok(q.book); });
     }
     if (hide.length) d.notices = d.notices.filter(function (n) { return hide.indexOf(n.id) < 0; });
+    // NOTICE_DATE: 모든 공지 날짜를 이 날짜로. ADD_NOTICES: 시트에 없는 공지를 더함.
+    (cfg.ADD_NOTICES || []).forEach(function (n) {
+      if (!d.notices.some(function (x) { return x.id === n.id; })) d.notices.push(Object.assign({}, n));
+    });
+    if (cfg.NOTICE_DATE) d.notices.forEach(function (n) { n.date = cfg.NOTICE_DATE; });
     return d;
   }
 
@@ -232,9 +237,12 @@
           return [e.page, e.where, e.before, e.after].join(" ").toLowerCase().indexOf(term) !== -1;
         });
         var book = data.books.filter(function (b) { return b.id === id; })[0];
-        pdf.innerHTML = book && book.errataPdf ? '<a class="btn btn--secondary btn--small" href="' + esc(book.errataPdf) + '" target="_blank" rel="noopener">정오표 PDF 내려받기</a>' : "";
+        var pdfBooks = id ? (book && book.errataPdf ? [book] : []) : data.books.filter(function (b) { return b.errataPdf; });
+        pdf.innerHTML = pdfBooks.map(function (b) {
+          return '<a class="btn btn--secondary btn--small" href="' + esc(b.errataPdf) + '" target="_blank" rel="noopener">' + (id ? "정오표 PDF 내려받기" : esc(bookName(data, b.id)) + " 정오표 PDF") + "</a>";
+        }).join(" ");
         if (!rows.length) {
-          out.innerHTML = '<p class="empty">' + (id ? "이 책에 올라온 정오 사항이 없습니다." : "검색 결과가 없습니다.") + "</p>";
+          out.innerHTML = '<p class="empty">' + (pdfBooks.length ? "정오 사항은 위 PDF에서 확인해 주세요." : (id ? "이 책에 올라온 정오 사항이 없습니다." : "검색 결과가 없습니다.")) + "</p>";
           return;
         }
         out.innerHTML = '<p class="meta" style="margin-bottom:var(--space-sm)">' + rows.length + '건</p><div class="errata-list"><table><caption class="visually-hidden">정오표</caption><thead><tr>' +

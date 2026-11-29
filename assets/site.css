@@ -219,3 +219,17 @@ input:disabled, select:disabled, textarea:disabled { background: var(--color-pap
 /* 책 목록 표지 */
 .book .book-cover { display: block; width: 100%; height: auto; aspect-ratio: 906 / 1288; object-fit: cover; border: var(--rule-hair) solid var(--color-rule); margin-bottom: var(--space-xs); }
 .book h3 { font-size: var(--text-lg); }
+
+/* 홈 맨 위: 새 책 다섯 권 표지 */
+.shelf { margin: 0; }
+.shelf ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); align-items: end; }
+.shelf a { display: block; border-radius: 0; }
+.shelf a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.shelf img { display: block; width: 100%; height: auto; aspect-ratio: 906 / 1288; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; transition: transform var(--dur-short) var(--ease-out); }
+.shelf a:hover img { transform: translateY(-4px); }
+.shelf figcaption { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
+@media (min-width: 64rem) {
+  .hero .container:has(.shelf) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .shelf ul { gap: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) { .shelf img { transition: none; } .shelf a:hover img { transform: none; } }
