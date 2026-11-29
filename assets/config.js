@@ -4,7 +4,10 @@ window.MB_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbw8z3Rd2VDyuF_nXZ3PgwjNV5WtiVwnwLwrCGpj64qyJNulpI1V5xoKyd3o40hn8GqJaw/exec",
   STORE_URL: "https://smartstore.naver.com/matterhornbooks",
   // 홈페이지에 보일 책 아이디와 순서 (비우면 도서 탭 전체)
-  SHOW_BOOKS: ["phys", "me1", "me2", "rw1", "rw2"],
+  // 물리학편(phys)은 개정 중이라 잠시 내림(2026-11-29). 다시 올릴 때 맨 앞에 "phys"를 넣으면 됨
+  SHOW_BOOKS: ["me1", "me2", "rw1", "rw2"],
+  // 정오표 화면에 보일 책 (SHOW_BOOKS에서 내린 책도 정오표는 받을 수 있게)
+  ERRATA_BOOKS: ["phys", "me1", "me2", "rw1", "rw2"],
   // 시트 도서 탭에 없거나 비어 있는 칸을 채움 (시트에 값이 있으면 시트가 우선)
   BOOK_INFO: {
     phys: { cover: "assets/img/cover-physics.jpg", errataPdf: "assets/errata/phys-1.pdf" },
@@ -14,7 +17,7 @@ window.MB_CONFIG = {
     rw2: { series: "화학 반응의 세계 유형훈련 300제", title: "2권", target: "Ⅱ. 산화·환원 반응", cover: "assets/img/cover-rw2.jpg", errataPdf: "assets/errata/rw2-1.pdf" }
   },
   // 숨길 공지 번호
-  HIDE_NOTICES: [],
+  HIDE_NOTICES: [1],  // 1 = 물리학편 새 책 공지 (개정 중이라 숨김)
   NOTICE_DATE: "2026-11-17",
   ADD_NOTICES: [
     { id: 3, date: "2026-11-17", category: "안내", pinned: true,

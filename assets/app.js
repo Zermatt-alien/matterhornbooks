@@ -31,11 +31,14 @@
       if (!b) { b = { id: id, series: "", title: "", target: "", intro: "", cover: "", buy: "", errataPdf: "", isNew: false }; d.books.push(b); }
       Object.keys(info[id]).forEach(function (k) { if (!b[k]) b[k] = info[id][k]; });
     });
+    var eb = cfg.ERRATA_BOOKS || show;
+    d.errataBooks = eb.length ? d.books.filter(function (b) { return eb.indexOf(b.id) >= 0; })
+      .sort(function (a, b) { return eb.indexOf(a.id) - eb.indexOf(b.id); }) : d.books.slice();
     if (show.length) {
       var ok = function (id) { return show.indexOf(id) >= 0; };
       d.books = d.books.filter(function (b) { return ok(b.id); })
         .sort(function (a, b) { return show.indexOf(a.id) - show.indexOf(b.id); });
-      d.errata = d.errata.filter(function (e) { return ok(e.book); });
+      if (eb.length) d.errata = d.errata.filter(function (e) { return eb.indexOf(e.book) >= 0; });
       d.questions = d.questions.filter(function (q) { return ok(q.book); });
     }
     if (hide.length) d.notices = d.notices.filter(function (n) { return hide.indexOf(n.id) < 0; });
@@ -227,7 +230,8 @@
   pages.errata = function () {
     var sel = $("#errata-book"), search = $("#errata-search"), out = $("#errata-out"), pdf = $("#errata-pdf");
     var params = new URLSearchParams(location.search);
-    load().then(function (data) {
+    load().then(function (all) {
+      var data = Object.assign({}, all, { books: all.errataBooks || all.books });
       sel.innerHTML = bookOptions(data, params.get("book") || "", true);
       function render() {
         var id = sel.value, term = search.value.trim().toLowerCase();
@@ -238,9 +242,19 @@
         });
         var book = data.books.filter(function (b) { return b.id === id; })[0];
         var pdfBooks = id ? (book && book.errataPdf ? [book] : []) : data.books.filter(function (b) { return b.errataPdf; });
-        pdf.innerHTML = pdfBooks.map(function (b) {
-          return '<a class="btn btn--secondary btn--small" href="' + esc(b.errataPdf) + '" target="_blank" rel="noopener">' + (id ? "정오표 PDF 내려받기" : esc(bookName(data, b.id)) + " 정오표 PDF") + "</a>";
-        }).join(" ");
+        var dl = $("#errata-downloads");
+        if (dl) {
+          dl.innerHTML = pdfBooks.length ? pdfBooks.map(function (b) {
+            var name = bookName(data, b.id);
+            return '<li class="dl-card" data-book="' + esc(b.id) + '">' +
+              (b.cover ? '<img src="' + esc(b.cover) + '" alt="" width="906" height="1288" loading="lazy">' : '<span class="dl-cover-none" aria-hidden="true"></span>') +
+              '<div class="dl-body"><span class="dl-series">' + esc(b.series || "") + '</span><b class="dl-title">' + esc(b.title) + '</b>' +
+              '<a class="btn btn--primary dl-btn" href="' + esc(b.errataPdf) + '" download="' + esc(name) + ' 정오표.pdf" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>정오표 내려받기<span class="visually-hidden"> (' + esc(name) + ', PDF)</span></a>' +
+              '<small class="dl-meta">PDF · 1쇄</small></div></li>';
+          }).join("") : '<li class="empty">이 책의 정오표는 아직 없습니다.</li>';
+        }
+        if (pdf) pdf.innerHTML = "";
         if (!rows.length) {
           out.innerHTML = '<p class="empty">' + (pdfBooks.length ? "정오 사항은 위 PDF에서 확인해 주세요." : (id ? "이 책에 올라온 정오 사항이 없습니다." : "검색 결과가 없습니다.")) + "</p>";
           return;

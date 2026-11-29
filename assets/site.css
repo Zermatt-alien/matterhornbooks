@@ -222,7 +222,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--color-pap
 
 /* 홈 맨 위: 새 책 다섯 권 표지 */
 .shelf { margin: 0; }
-.shelf ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); align-items: end; }
+.shelf ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); align-items: end; }
 .shelf a { display: block; border-radius: 0; }
 .shelf a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .shelf img { display: block; width: 100%; height: auto; aspect-ratio: 906 / 1288; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; transition: transform var(--dur-short) var(--ease-out); }
@@ -233,3 +233,37 @@ input:disabled, select:disabled, textarea:disabled { background: var(--color-pap
   .shelf ul { gap: var(--space-md); }
 }
 @media (prefers-reduced-motion: reduce) { .shelf img { transition: none; } .shelf a:hover img { transform: none; } }
+/* errata downloads: one card per book, cover + a big download button */
+.dl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); border-top: var(--rule-heavy) solid var(--color-ink); padding-top: var(--space-md); }
+.dl-card { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-md); align-items: center; padding: var(--space-md); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+.dl-card img, .dl-cover-none { display: block; width: 100%; height: auto; aspect-ratio: 906 / 1288; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; background: var(--color-paper-3); }
+.dl-body { display: grid; gap: var(--space-2xs); justify-items: start; min-width: 0; }
+.dl-series { color: var(--color-muted); font-size: var(--text-sm); overflow-wrap: break-word; }
+.dl-title { font-size: var(--text-lg); color: var(--color-ink); font-weight: 800; line-height: 1.2; }
+.dl-btn { margin-top: var(--space-xs); font-size: var(--text-md); font-weight: 700; min-height: 52px; padding-inline: var(--space-lg); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); width: 100%; }
+.dl-btn:hover { background: color-mix(in oklab, var(--color-accent) 85%, var(--color-ink)); }
+.dl-btn:active { transform: translateY(1px); }
+.dl-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dl-meta { color: var(--color-muted); font-size: var(--text-xs); }
+@media (min-width: 48rem) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .dl-btn:active { transform: none; } }
+
+/* errata cards: each book in its cover theme colour (same colours as the errata PDFs) */
+:root {
+  --book-phys: #1f5c3a; --book-phys-light: #e4eee8;
+  --book-me1: #14243d; --book-me1-light: #e8e9ec;
+  --book-me2: #1d5631; --book-me2-light: #e8eeea;
+  --book-rw1: #6e1a2d; --book-rw1-light: #f1e8ea;
+  --book-rw2: #3d2466; --book-rw2-light: #ece9f0;
+}
+.dl-card[data-book="phys"] { --bk: var(--book-phys); --bk-light: var(--book-phys-light); }
+.dl-card[data-book="me1"] { --bk: var(--book-me1); --bk-light: var(--book-me1-light); }
+.dl-card[data-book="me2"] { --bk: var(--book-me2); --bk-light: var(--book-me2-light); }
+.dl-card[data-book="rw1"] { --bk: var(--book-rw1); --bk-light: var(--book-rw1-light); }
+.dl-card[data-book="rw2"] { --bk: var(--book-rw2); --bk-light: var(--book-rw2-light); }
+.dl-card[data-book] { background: var(--bk-light); border-color: color-mix(in oklab, var(--bk) 25%, transparent); border-top: 4px solid var(--bk); }
+.dl-card[data-book] .dl-series { color: color-mix(in oklab, var(--bk) 75%, var(--color-ink-2)); }
+.dl-card[data-book] .dl-btn { background: var(--bk); border-color: var(--bk); color: var(--color-paper); }
+.dl-card[data-book] .dl-btn:hover { background: color-mix(in oklab, var(--bk) 82%, black); }
+.dl-card[data-book] .dl-btn:focus-visible { outline-color: var(--bk); }
