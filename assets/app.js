@@ -28,7 +28,7 @@
     var cfg = window.MB_CONFIG || {}, show = cfg.SHOW_BOOKS || [], hide = cfg.HIDE_NOTICES || [], info = cfg.BOOK_INFO || {};
     Object.keys(info).forEach(function (id) {
       var b = d.books.filter(function (x) { return x.id === id; })[0];
-      if (!b) { b = { id: id, series: "", title: "", target: "", intro: "", cover: "", buy: "", errataPdf: "", isNew: false }; d.books.push(b); }
+      if (!b) { b = { id: id, series: "", title: "", target: "", intro: "", cover: "", buy: "", errataPdf: "", answerPdf: "", isNew: false }; d.books.push(b); }
       Object.keys(info[id]).forEach(function (k) { if (!b[k]) b[k] = info[id][k]; });
     });
     var eb = cfg.ERRATA_BOOKS || show;
@@ -251,6 +251,8 @@
               '<div class="dl-body"><span class="dl-series">' + esc(b.series || "") + '</span><b class="dl-title">' + esc(b.title) + '</b>' +
               '<a class="btn btn--primary dl-btn" href="' + esc(b.errataPdf) + '" download="' + esc(name) + ' 정오표.pdf" target="_blank" rel="noopener">' +
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>정오표 내려받기<span class="visually-hidden"> (' + esc(name) + ', PDF)</span></a>' +
+              (b.answerPdf ? '<a class="btn dl-btn dl-btn--answer" href="' + esc(b.answerPdf) + '" download="' + esc(name) + ' 빠른 정답.pdf" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>빠른 정답 내려받기<span class="visually-hidden"> (' + esc(name) + ', PDF)</span></a>' : '') +
               '<small class="dl-meta">PDF · 1쇄</small></div></li>';
           }).join("") : '<li class="empty">이 책의 정오표는 아직 없습니다.</li>';
         }

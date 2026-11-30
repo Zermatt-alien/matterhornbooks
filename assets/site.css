@@ -267,3 +267,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--color-pap
 .dl-card[data-book] .dl-btn { background: var(--bk); border-color: var(--bk); color: var(--color-paper); }
 .dl-card[data-book] .dl-btn:hover { background: color-mix(in oklab, var(--bk) 82%, black); }
 .dl-card[data-book] .dl-btn:focus-visible { outline-color: var(--bk); }
+/* 빠른 정답: 같은 테마색, 테두리 버튼 */
+.dl-card[data-book] .dl-btn--answer { background: var(--color-paper); border: 2px solid var(--bk); color: var(--bk); }
+.dl-btn { white-space: nowrap; padding-inline: var(--space-sm); }
+.dl-card[data-book] .dl-btn--answer:hover { background: color-mix(in oklab, var(--bk) 10%, var(--color-paper)); }

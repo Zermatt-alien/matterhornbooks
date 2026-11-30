@@ -11,10 +11,10 @@ window.MB_CONFIG = {
   // 시트 도서 탭에 없거나 비어 있는 칸을 채움 (시트에 값이 있으면 시트가 우선)
   BOOK_INFO: {
     phys: { cover: "assets/img/cover-physics.jpg", errataPdf: "assets/errata/phys-1.pdf" },
-    me1: { cover: "assets/img/cover-me1.jpg", errataPdf: "assets/errata/me1-1.pdf" },
-    me2: { target: "Ⅲ. 화학 변화의 자발성 · Ⅳ. 반응 속도", cover: "assets/img/cover-me2.jpg", errataPdf: "assets/errata/me2-1.pdf" },
-    rw1: { series: "화학 반응의 세계 유형훈련 300제", title: "1권", target: "Ⅰ. 산 염기 평형", cover: "assets/img/cover-rw1.jpg", errataPdf: "assets/errata/rw1-1.pdf" },
-    rw2: { series: "화학 반응의 세계 유형훈련 300제", title: "2권", target: "Ⅱ. 산화·환원 반응", cover: "assets/img/cover-rw2.jpg", errataPdf: "assets/errata/rw2-1.pdf" }
+    me1: { cover: "assets/img/cover-me1.jpg", errataPdf: "assets/errata/me1-1.pdf", answerPdf: "assets/answers/me1.pdf" },
+    me2: { target: "Ⅲ. 화학 변화의 자발성 · Ⅳ. 반응 속도", cover: "assets/img/cover-me2.jpg", errataPdf: "assets/errata/me2-1.pdf", answerPdf: "assets/answers/me2.pdf" },
+    rw1: { series: "화학 반응의 세계 유형훈련 300제", title: "1권", target: "Ⅰ. 산 염기 평형", cover: "assets/img/cover-rw1.jpg", errataPdf: "assets/errata/rw1-1.pdf", answerPdf: "assets/answers/rw1.pdf" },
+    rw2: { series: "화학 반응의 세계 유형훈련 300제", title: "2권", target: "Ⅱ. 산화·환원 반응", cover: "assets/img/cover-rw2.jpg", errataPdf: "assets/errata/rw2-1.pdf", answerPdf: "assets/answers/rw2.pdf" }
   },
   // 숨길 공지 번호
   HIDE_NOTICES: [1],  // 1 = 물리학편 새 책 공지 (개정 중이라 숨김)
